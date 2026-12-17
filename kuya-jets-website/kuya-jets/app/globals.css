@@ -117,3 +117,32 @@
   to { clip-path: inset(0 0 0 0); }
 }
 .paint { animation: paint 0.9s var(--ease-out-expo) both; animation-delay: var(--d, 0s); }
+
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* ───────── Admin: a quieter work surface built from the same tokens ───────── */
+@utility admin-field {
+  @apply min-h-11 w-full rounded-[3px] border-2 border-ink/25 bg-board px-3 text-[0.95rem] text-ink
+    placeholder:text-muted focus:border-enamel focus:outline-none focus:ring-2 focus:ring-enamel/25
+    aria-invalid:border-signal;
+}
+@utility abtn {
+  @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-[3px] border-2 px-3.5 text-[0.9375rem] font-semibold
+    transition-[background-color,color,border-color] duration-150 active:translate-y-px disabled:opacity-60;
+}
+@utility abtn-primary { @apply abtn border-enamel bg-enamel text-white hover:border-enamel-deep hover:bg-enamel-deep; }
+@utility abtn-ghost { @apply abtn border-ink/25 bg-board text-ink hover:border-ink; }
+@utility abtn-danger { @apply abtn border-signal bg-board text-signal hover:bg-signal hover:text-white; }
+@utility panel { @apply rounded-[4px] border-2 border-ink/15 bg-board; }
+
+.tbl { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
+.tbl th { text-align: left; font-weight: 600; color: var(--color-muted); font-size: 0.8125rem; padding: 0.6rem 0.75rem; border-bottom: 2px solid color-mix(in oklab, var(--color-ink) 20%, transparent); white-space: nowrap; }
+.tbl td { padding: 0.65rem 0.75rem; border-bottom: 1px solid var(--color-rule); vertical-align: top; }
+.tbl tbody tr:hover { background: color-mix(in oklab, var(--color-whitewash) 70%, white); }
+.tbl .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+dialog.kj-dialog { margin: auto; padding: 0; border: 2px solid var(--color-ink); border-radius: 4px; max-width: min(36rem, calc(100vw - 1.5rem)); width: 100%; background: var(--color-board); color: var(--color-ink); }
+dialog.kj-dialog::backdrop { background: rgb(22 24 27 / 0.55); }
+dialog.kj-dialog[open] { animation: dialog-in 0.18s var(--ease-out-expo); }
+@keyframes dialog-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes slide-in { from { transform: translateX(-100%); } to { transform: none; } }

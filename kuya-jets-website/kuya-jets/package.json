@@ -1,31 +1,51 @@
 {
-  "name": "kuya-jets-website",
-  "version": "1.0.0",
+  "name": "kuya-jets",
+  "version": "2.0.0",
   "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.9"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "npx serve out",
-    "lint": "next lint",
-    "preview": "next build && node preview/build.mjs"
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "tsx scripts/migrate.ts",
+    "db:seed:dev": "tsx scripts/seed-dev.ts",
+    "admin:create": "tsx scripts/create-admin.ts",
+    "import:ims": "tsx scripts/import-ims.ts",
+    "test:unit": "tsx --test tests/unit/*.test.ts",
+    "test:e2e": "node tests/e2e/run.mjs"
   },
   "dependencies": {
     "@fontsource/archivo": "^5.3.1",
     "@fontsource/big-shoulders-display": "^5.3.1",
-    "@supabase/supabase-js": "^2.120.0",
-    "framer-motion": "^15.0.2",
-    "next": "^15.5.29",
+    "aws4fetch": "^1.0.20",
+    "drizzle-orm": "^0.45.4",
+    "framer-motion": "^15.0.3",
+    "next": "^16.5.3",
+    "nodemailer": "^10.6.7",
+    "pg": "^8.23.1",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1",
+    "sharp": "^0.35.6",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^26.6.12",
+    "@types/nodemailer": "^8.0.2",
+    "@types/pg": "^8.23.1",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "esbuild": "^0.28.2",
+    "drizzle-kit": "^0.31.11",
+    "exceljs": "^4.4.0",
     "postcss": "^8.5.35",
     "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.16",
     "typescript": "^5.9.3"
   }
 }
