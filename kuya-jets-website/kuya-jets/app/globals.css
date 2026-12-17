@@ -1,38 +1,50 @@
 @import "tailwindcss";
-@import "@fontsource/barlow/400.css";
-@import "@fontsource/barlow/500.css";
-@import "@fontsource/barlow/600.css";
-@import "@fontsource/barlow-condensed/500.css";
-@import "@fontsource/barlow-condensed/600.css";
-@import "@fontsource/barlow-condensed/700.css";
+@import "@fontsource/archivo/400";
+@import "@fontsource/archivo/500";
+@import "@fontsource/archivo/600";
+@import "@fontsource/archivo/700";
+@import "@fontsource/big-shoulders-display/700";
+@import "@fontsource/big-shoulders-display/800";
+@import "@fontsource/big-shoulders-display/900";
 
 /*
-  Design tokens, taken from the Kuya Jet's logo:
-  asphalt  #26282b  the logo's charcoal ground
-  jet      #0a9cf5  the rider's electric blue
-  chevron  #9fd2f6  the pale-blue chevron strokes
-  concrete #eef1f4  workshop-floor light ground
-  ink      #15181c  body text on light
-  signal   #d63a2b  out-of-stock red (from the shop's cover banner)
-  amber    #c98a00  low-stock
+  Visual world: the hand-painted shop sign.
+  Roadside moto and vulcanizing shops on the island advertise with enamel
+  letters on a whitewashed board, framed by a painted rule, services listed
+  in tall condensed capitals. The site borrows that board: a light ground
+  that reads in full sun, ink-black framing rules, enamel blue and red.
+
+  whitewash #f4f1e9  painted board / page ground
+  board     #fffdf8  raised surfaces (tags, inputs)
+  ink       #16181b  text and painted frame rules
+  asphalt   #232528  the logo's charcoal ground (header, footer)
+  enamel    #0b5fa5  sign-painter blue, the logo's jet blue deepened for text on white
+  jet       #0a9cf5  the logo's own blue, used as a fill behind ink text only
+  sky       #9fd2f6  the logo's pale chevron blue, on charcoal only
+  signal    #c4301c  enamel red: out of stock
+  sun       #f2bf1a  sign yellow: low stock
+  go        #1d7a45  in stock
 */
 @theme {
-  --color-asphalt: #26282b;
-  --color-asphalt-2: #303337;
-  --color-asphalt-3: #3b3f44;
+  --color-whitewash: #f4f1e9;
+  --color-board: #fffdf8;
+  --color-ink: #16181b;
+  --color-muted: #555a61;
+  --color-rule: #d9d3c4;
+  --color-asphalt: #232528;
+  --color-asphalt-2: #2e3135;
+  --color-enamel: #0b5fa5;
+  --color-enamel-deep: #084a82;
   --color-jet: #0a9cf5;
-  --color-jet-deep: #0670b3;
-  --color-chevron: #9fd2f6;
-  --color-concrete: #eef1f4;
-  --color-steel: #d5dbe1;
-  --color-ink: #15181c;
-  --color-muted: #5b6470;
-  --color-signal: #d63a2b;
-  --color-amber: #c98a00;
-  --color-go: #1f8f4e;
+  --color-sky: #9fd2f6;
+  --color-signal: #c4301c;
+  --color-sun: #f2bf1a;
+  --color-go: #1d7a45;
 
-  --font-sans: "Barlow", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  --font-sans: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Big Shoulders Display", "Archivo", system-ui, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
@@ -40,24 +52,30 @@
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
     -webkit-text-size-adjust: 100%;
+    scrollbar-color: var(--color-ink) var(--color-whitewash);
   }
   body {
-    @apply bg-concrete text-ink font-sans antialiased;
-    font-size: 1rem;
+    @apply bg-whitewash text-ink font-sans antialiased;
+    font-size: 1.0625rem;
     line-height: 1.6;
     overflow-x: clip;
+    caret-color: var(--color-enamel);
+    font-variant-numeric: tabular-nums;
   }
+  ::selection { background: var(--color-sun); color: var(--color-ink); }
   h1, h2, h3 {
-    @apply font-display;
-    line-height: 1.05;
+    @apply font-display uppercase;
+    font-weight: 800;
+    line-height: 0.95;
     letter-spacing: 0.005em;
     text-wrap: balance;
   }
   p { text-wrap: pretty; }
+  a { text-underline-offset: 0.2em; text-decoration-thickness: 2px; }
   :focus-visible {
-    outline: 3px solid var(--color-jet);
-    outline-offset: 2px;
-    border-radius: 4px;
+    outline: 3px solid var(--color-enamel);
+    outline-offset: 3px;
+    border-radius: 2px;
   }
   input, select, button, textarea { font: inherit; }
 }
@@ -66,24 +84,36 @@
   html { scroll-behavior: auto; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     transition-duration: 0.01ms !important;
   }
 }
 
-@utility wrap { @apply mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8; }
+@utility wrap { @apply mx-auto w-full max-w-[1240px] px-4 sm:px-6 lg:px-8; }
 
+/* Buttons are painted plates: square-cornered, solid, a 2px ink edge. */
 @utility btn {
-    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-md px-5 font-semibold
-      transition-[background-color,transform,box-shadow] duration-200 active:scale-[0.98];
-  }
-@utility btn-jet { @apply btn bg-jet text-white shadow-[0_6px_18px_-8px_rgba(10,156,245,.9)] hover:bg-jet-deep; }
-@utility btn-ghost-dark { @apply btn border border-white/25 text-white hover:border-chevron hover:bg-white/5; }
-@utility btn-ghost { @apply btn border border-ink/20 text-ink hover:border-jet hover:text-jet-deep; }
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-[3px] border-2 px-5 font-semibold
+    transition-[background-color,color,border-color,transform] duration-150 active:translate-y-px;
+}
+@utility btn-jet { @apply btn border-enamel bg-enamel text-white hover:border-enamel-deep hover:bg-enamel-deep; }
+@utility btn-ghost { @apply btn border-ink bg-transparent text-ink hover:bg-ink hover:text-board; }
+@utility btn-ghost-dark { @apply btn border-white/70 text-white hover:border-white hover:bg-white hover:text-ink; }
 
 @utility field {
-    @apply min-h-12 w-full rounded-md border border-steel bg-white px-3 text-base text-ink
-      placeholder:text-muted/70 focus:border-jet focus:outline-none focus:ring-2 focus:ring-jet/30;
-  }
+  @apply min-h-12 w-full rounded-[3px] border-2 border-ink/80 bg-board px-3 text-base text-ink
+    placeholder:text-muted focus:border-enamel focus:outline-none focus:ring-2 focus:ring-enamel/25;
+}
 
-/* The chevron motif from the logo, used as section frames */
-.chev-top { clip-path: polygon(0 0, 50% 28px, 100% 0, 100% 100%, 0 100%); }
+/* Section heading in the sign voice. */
+@utility sign-h { @apply font-display text-[2.6rem] font-extrabold uppercase leading-[0.92] sm:text-6xl; }
+
+/*
+  The one authored moment: the hero sign gets painted on, a stroke at a
+  time, left to right. Each piece wipes in with clip-path.
+*/
+@keyframes paint {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+.paint { animation: paint 0.9s var(--ease-out-expo) both; animation-delay: var(--d, 0s); }

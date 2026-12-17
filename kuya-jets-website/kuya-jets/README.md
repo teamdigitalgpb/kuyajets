@@ -13,9 +13,9 @@ shop. There is **no cart, checkout, payment or delivery**, on purpose.
 | --- | --- | --- |
 | Framework | Next.js 15 (App Router), static export | Fast, SEO-friendly HTML for every page; hosts free on Vercel, Netlify or Cloudflare Pages |
 | Language | TypeScript | Catches typos in product data before they reach the site |
-| Styling | Tailwind CSS 4 | Design tokens taken from the logo, in `app/globals.css` |
-| Motion | Framer Motion | Hero sequence, scroll reveals, card hover, mobile menu, filter transitions. Respects "reduce motion" |
-| Fonts | Barlow + Barlow Condensed (self-hosted via Fontsource) | No external font requests |
+| Styling | Tailwind CSS 4 | "Painted shop sign" design tokens (logo blues, enamel red, whitewash board), in `app/globals.css` |
+| Motion | CSS + Framer Motion | One hero "paint on" moment, mobile menu, filter transitions. Respects "reduce motion" |
+| Fonts | Big Shoulders Display + Archivo (self-hosted via Fontsource) | No external font requests |
 | Inventory | `data/products.ts` now, **Supabase** when you want staff to edit online | No backend needed to launch |
 
 ## Run it

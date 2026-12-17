@@ -37,7 +37,7 @@ css = css.replace(/@font-face\{[^}]*\}/g, (face) => {
 const icon = "data:image/png;base64," + fs.readFileSync(path.join(root, "app/icon.png")).toString("base64");
 const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kuya Jet's website preview</title>
-<meta name="claude:search" content="Website for a motorcycle parts and tire shop: home page, searchable product catalog with prices and in-store stock counts, about page and visit and contact page. Dark charcoal and electric blue automotive styling with a counter board of shelf stock.">
+<meta name="claude:search" content="Website for a motorcycle parts and tire shop: home page, searchable product catalog with prices and in-store stock counts, about page and visit and contact page. Styled like a hand-painted shop signboard: whitewashed board, ink frame rules, enamel blue and red lettering, with a counter price board of shelf stock.">
 <link rel="icon" href="${icon}"><style>${css}</style></head><body><div id="root"></div><script>${js.replace(/<\/script/g, "<\\/script")}</script></body></html>`;
 fs.mkdirSync(path.join(root, "preview/dist"), { recursive: true });
 fs.writeFileSync(path.join(root, "preview/dist/index.html"), html);

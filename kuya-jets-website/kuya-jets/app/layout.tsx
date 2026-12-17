@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   icons: { icon: "/icon.png", apple: "/apple-icon.png" },
 };
 
-export const viewport: Viewport = { themeColor: "#26282b", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#232528", width: "device-width", initialScale: 1 };
 
 const jsonLd = {
   "@context": "https://schema.org",

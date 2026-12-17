@@ -76,7 +76,7 @@ export function Catalog() {
   return (
     <div>
       {inv.source === "file" && IS_DEMO_DATA && <DemoNotice className="mb-6" />}
-      {inv.status === "error" && <p className="mb-6 rounded-md bg-signal/10 px-3 py-2 text-sm text-signal">{inv.message}</p>}
+      {inv.status === "error" && <p className="mb-6 border-2 border-signal bg-board px-3 py-2 text-sm text-signal">{inv.message}</p>}
 
       {/* Category tabs: scroll sideways on phones */}
       <div className="-mx-4 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:px-0" role="group" aria-label="Category">
@@ -87,16 +87,16 @@ export function Catalog() {
               type="button"
               onClick={() => pickCategory(c.id)}
               aria-pressed={cat === c.id}
-              className="min-h-11 whitespace-nowrap rounded-full border border-steel bg-white px-4 text-[0.95rem] font-medium text-ink transition-colors hover:border-jet aria-pressed:border-asphalt aria-pressed:bg-asphalt aria-pressed:text-white"
+              className="min-h-11 whitespace-nowrap rounded-[3px] border-2 border-ink bg-board px-4 font-display text-lg font-bold uppercase tracking-[0.03em] text-ink transition-colors hover:bg-whitewash aria-pressed:bg-ink aria-pressed:text-board"
             >
-              {c.name} <span className="ml-1 text-sm opacity-60">{counts[c.id] ?? 0}</span>
+              {c.name} <span className="ml-1 font-sans text-sm font-semibold opacity-70">{counts[c.id] ?? 0}</span>
             </button>
           ))}
         </div>
       </div>
 
       {/* Search + filters */}
-      <form role="search" onSubmit={(e) => e.preventDefault()} className="mt-4 grid grid-cols-2 gap-3 rounded-lg border border-steel bg-white p-3 lg:grid-cols-[2fr_1fr_1fr_1fr]">
+      <form role="search" onSubmit={(e) => e.preventDefault()} className="mt-4 grid grid-cols-2 gap-3 border-y-[3px] border-ink py-4 lg:grid-cols-[2fr_1fr_1fr_1fr]">
         <label className="relative col-span-2 lg:col-span-1">
           <span className="sr-only">Search products</span>
           <svg className="pointer-events-none absolute left-3 top-1/2 size-5 -translate-y-1/2 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
@@ -132,7 +132,7 @@ export function Catalog() {
         <p className="text-[0.95rem] text-muted" aria-live="polite">
           {inv.status === "loading" ? "Checking live stock…" : `${list.length} ${list.length === 1 ? "product" : "products"}`}
         </p>
-        {filtersOn && <button type="button" onClick={reset} className="min-h-11 px-2 text-[0.95rem] font-semibold text-jet-deep hover:underline">Clear filters</button>}
+        {filtersOn && <button type="button" onClick={reset} className="min-h-11 px-2 text-[0.95rem] font-semibold text-enamel underline hover:text-enamel-deep">Clear filters</button>}
       </div>
 
       {list.length ? (
@@ -142,11 +142,11 @@ export function Catalog() {
           </AnimatePresence>
         </div>
       ) : (
-        <div className="mt-3 rounded-lg border border-dashed border-steel bg-white px-6 py-14 text-center">
-          <h3 className="text-2xl font-semibold">No products match</h3>
+        <div className="mt-3 border-2 border-dashed border-ink bg-board px-6 py-14 text-center">
+          <h3 className="text-4xl">No products match</h3>
           <p className="mx-auto mt-2 max-w-md text-muted">
             Try a shorter search or clear the filters. Not every item is listed online, so it&rsquo;s worth calling the shop at{" "}
-            <a href={`tel:${site.phoneIntl}`} className="font-semibold text-jet-deep underline">{site.phone}</a>.
+            <a href={`tel:${site.phoneIntl}`} className="font-semibold text-enamel underline">{site.phone}</a>.
           </p>
           <button type="button" onClick={reset} className="btn-ghost mt-5">Clear filters</button>
         </div>

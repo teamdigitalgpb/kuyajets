@@ -40,7 +40,7 @@ export function Header() {
   const active = (href: string) => (href === "/" ? path === "/" : path.startsWith(href.replace(/\/$/, "")));
 
   return (
-    <header className={`sticky top-0 z-50 bg-asphalt/95 backdrop-blur transition-shadow ${scrolled ? "shadow-[0_8px_24px_-12px_rgba(0,0,0,.6)]" : ""}`}>
+    <header className={`sticky top-0 z-50 border-b-4 bg-asphalt transition-[border-color] duration-300 ${scrolled ? "border-jet" : "border-asphalt"}`}>
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-2 focus:text-ink">
         Skip to content
       </a>
@@ -54,11 +54,11 @@ export function Header() {
                 <Link
                   href={n.href}
                   aria-current={active(n.href) ? "page" : undefined}
-                  className="relative block px-3 py-2 text-[0.95rem] font-medium text-white/80 transition-colors hover:text-white aria-[current=page]:text-white"
+                  className="relative block px-3 py-2 font-display text-[1.15rem] font-bold uppercase tracking-[0.04em] text-white/75 transition-colors hover:text-white aria-[current=page]:text-white"
                 >
                   {n.label}
                   {active(n.href) && (
-                    <motion.span layoutId="nav-underline" className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded bg-jet" transition={{ type: "spring", stiffness: 420, damping: 34 }} />
+                    <motion.span layoutId="nav-underline" className="absolute inset-x-3 -bottom-0.5 h-[3px] bg-jet" transition={{ type: "spring", stiffness: 420, damping: 34 }} />
                   )}
                 </Link>
               </li>
@@ -67,12 +67,12 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <a href={`tel:${site.phoneIntl}`} className="btn-jet hidden min-h-10 px-4 text-sm sm:inline-flex">
+          <a href={`tel:${site.phoneIntl}`} className="btn hidden min-h-10 border-jet bg-jet px-4 text-sm text-ink hover:border-sky hover:bg-sky sm:inline-flex">
             Call {site.phone}
           </a>
           <button
             type="button"
-            className="grid size-12 place-items-center rounded-md text-white hover:bg-white/10 lg:hidden"
+            className="grid size-12 place-items-center rounded-[3px] text-white hover:bg-white/10 lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -109,14 +109,14 @@ export function Header() {
                     <Link
                       href={n.href}
                       aria-current={active(n.href) ? "page" : undefined}
-                      className="flex min-h-12 items-center border-b border-white/8 text-lg font-medium text-white/85 aria-[current=page]:text-chevron"
+                      className="flex min-h-14 items-center border-b border-white/10 font-display text-2xl font-bold uppercase tracking-[0.03em] text-white/85 aria-[current=page]:text-jet"
                     >
                       {n.label}
                     </Link>
                   </motion.li>
                 ))}
               </ul>
-              <a href={`tel:${site.phoneIntl}`} className="btn-jet mt-4 w-full">Call {site.phone}</a>
+              <a href={`tel:${site.phoneIntl}`} className="btn mt-4 w-full border-jet bg-jet text-ink">Call {site.phone}</a>
             </nav>
           </motion.div>
         )}

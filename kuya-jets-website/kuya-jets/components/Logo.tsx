@@ -10,11 +10,11 @@ export function Logo({ size = 44, withName = true }: { size?: number; withName?:
         width={size}
         height={size}
         priority
-        className="rounded-full ring-1 ring-white/15 transition-transform duration-300 group-hover:rotate-[-6deg]"
+        className="rounded-[3px] ring-1 ring-white/15"
       />
       {withName && (
-        <span className="font-display text-[1.35rem] font-bold leading-none tracking-wide text-white">
-          Kuya <span className="text-chevron">Jet&rsquo;s</span>
+        <span className="font-display text-[1.6rem] font-black uppercase leading-none tracking-[0.04em] text-white">
+          Kuya <span className="text-jet">Jet&rsquo;s</span>
         </span>
       )}
     </Link>

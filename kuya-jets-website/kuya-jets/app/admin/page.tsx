@@ -14,9 +14,9 @@ function SetupGuide() {
     <div className="mx-auto max-w-2xl space-y-5 text-lg">
       <h1 className="text-5xl font-bold">Staff inventory</h1>
       <p className="text-muted">
-        The online stock editor isn&rsquo;t switched on yet. Right now the catalog reads from <code className="rounded bg-white px-1.5">data/products.ts</code>, which you edit and redeploy.
+        The online stock editor isn&rsquo;t switched on yet. Right now the catalog reads from <code className="rounded bg-board px-1.5">data/products.ts</code>, which you edit and redeploy.
       </p>
-      <div className="rounded-lg border border-steel bg-white p-6">
+      <div className="rounded-[3px] border-2 border-ink bg-board p-6">
         <h2 className="text-2xl font-semibold">Turn on the staff editor</h2>
         <ol className="mt-3 list-decimal space-y-2 pl-6 text-base text-muted">
           <li>Create a free project at supabase.com.</li>
@@ -38,7 +38,7 @@ function SignIn() {
   const [busy, setBusy] = useState(false);
   return (
     <form
-      className="mx-auto max-w-sm space-y-4 rounded-lg border border-steel bg-white p-6"
+      className="mx-auto max-w-sm space-y-4 rounded-[3px] border-2 border-ink bg-board p-6"
       onSubmit={async (e) => {
         e.preventDefault();
         setBusy(true);
@@ -103,7 +103,7 @@ function ProductForm({ initial, isNew, onSaved, onCancel }: { initial: Product; 
   };
 
   return (
-    <form onSubmit={save} className="grid gap-4 rounded-lg border border-jet/40 bg-white p-5 sm:grid-cols-2">
+    <form onSubmit={save} className="grid gap-4 rounded-[3px] border-2 border-enamel bg-board p-5 sm:grid-cols-2">
       <h2 className="text-3xl font-bold sm:col-span-2">{isNew ? "Add a product" : `Edit ${initial.id}`}</h2>
       <label><span className="text-sm font-medium">Product ID</span><input className="field mt-1" value={p.id} disabled={!isNew} onChange={(e) => set("id", e.target.value.toUpperCase())} required /></label>
       <label><span className="text-sm font-medium">Category</span>
@@ -135,10 +135,10 @@ function ProductForm({ initial, isNew, onSaved, onCancel }: { initial: Product; 
 
 function QtyStepper({ p, onChange }: { p: Product; onChange: (q: number) => void }) {
   return (
-    <div className="inline-flex items-center rounded-md border border-steel">
-      <button type="button" className="grid size-10 place-items-center text-xl hover:bg-concrete" aria-label={`One less ${p.name}`} onClick={() => onChange(Math.max(0, p.quantity - 1))}>−</button>
+    <div className="inline-flex items-center rounded-[3px] border-2 border-ink">
+      <button type="button" className="grid size-10 place-items-center text-xl hover:bg-whitewash" aria-label={`One less ${p.name}`} onClick={() => onChange(Math.max(0, p.quantity - 1))}>−</button>
       <span className="w-10 text-center font-semibold tabular-nums">{p.quantity}</span>
-      <button type="button" className="grid size-10 place-items-center text-xl hover:bg-concrete" aria-label={`One more ${p.name}`} onClick={() => onChange(p.quantity + 1)}>+</button>
+      <button type="button" className="grid size-10 place-items-center text-xl hover:bg-whitewash" aria-label={`One more ${p.name}`} onClick={() => onChange(p.quantity + 1)}>+</button>
     </div>
   );
 }
@@ -184,8 +184,8 @@ function Editor({ session }: { session: Session }) {
         </div>
       </div>
 
-      {err && <p className="mt-4 rounded-md bg-signal/10 px-3 py-2 text-signal" role="alert">{err}</p>}
-      {msg && <p className="mt-4 rounded-md bg-go/10 px-3 py-2 text-go" role="status">{msg}</p>}
+      {err && <p className="mt-4 border-2 border-signal bg-board px-3 py-2 text-signal" role="alert">{err}</p>}
+      {msg && <p className="mt-4 border-2 border-go bg-board px-3 py-2 text-go" role="status">{msg}</p>}
 
       {editing && (
         <div className="mt-6">
@@ -194,7 +194,7 @@ function Editor({ session }: { session: Session }) {
       )}
 
       {rows && rows.length === 0 && (
-        <div className="mt-6 rounded-lg border border-dashed border-steel bg-white p-6">
+        <div className="mt-6 rounded-[3px] border border-dashed border-ink bg-board p-6">
           <p className="text-lg">The database has no products yet.</p>
           <button className="btn-ghost mt-3" onClick={importFile}>Copy file products into the database</button>
         </div>
@@ -203,12 +203,12 @@ function Editor({ session }: { session: Session }) {
       <input type="search" className="field mt-6 max-w-md" placeholder="Find by ID, name or brand" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Find a product" />
 
       {rows === null ? <p className="mt-6 text-muted">Loading inventory…</p> : (
-        <div className="mt-4 overflow-x-auto rounded-lg border border-steel bg-white">
+        <div className="mt-4 overflow-x-auto rounded-[3px] border-2 border-ink bg-board">
           <table className="w-full min-w-[720px] text-left">
-            <thead className="bg-concrete text-sm text-muted">
+            <thead className="bg-whitewash text-sm text-muted">
               <tr><th className="p-3">ID</th><th className="p-3">Product</th><th className="p-3">Price</th><th className="p-3">Quantity</th><th className="p-3">Status</th><th className="p-3"><span className="sr-only">Actions</span></th></tr>
             </thead>
-            <tbody className="divide-y divide-steel">
+            <tbody className="divide-y divide-rule">
               {shown.map((p) => (
                 <tr key={p.id}>
                   <td className="p-3 text-sm text-muted">{p.id}</td>
@@ -216,7 +216,7 @@ function Editor({ session }: { session: Session }) {
                   <td className="p-3 tabular-nums">{peso(p.price)}</td>
                   <td className="p-3"><QtyStepper p={p} onChange={(n) => setQty(p, n)} /></td>
                   <td className="p-3"><StockBadge status={stockStatus(p)} /></td>
-                  <td className="p-3 text-right"><button className="min-h-10 px-3 font-semibold text-jet-deep hover:underline" onClick={() => { setEditing({ p, isNew: false }); window.scrollTo({ top: 0, behavior: "smooth" }); }}>Edit</button></td>
+                  <td className="p-3 text-right"><button className="min-h-10 px-3 font-semibold text-enamel hover:underline" onClick={() => { setEditing({ p, isNew: false }); window.scrollTo({ top: 0, behavior: "smooth" }); }}>Edit</button></td>
                 </tr>
               ))}
             </tbody>
