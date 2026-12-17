@@ -1,6 +1,6 @@
 "use server";
 
-import { and, eq, isNull, ne, or } from "drizzle-orm";
+import { sql, and, eq, isNull, ne, or } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
@@ -73,6 +73,8 @@ export async function eraseCustomer(_prev: ActionResult, fd: FormData): Promise<
         .update(schema.inquiries)
         .set({ contactName: "Erased", contactMobile: null, contactEmail: null, message: "", vehicle: "" })
         .where(eq(schema.inquiries.customerId, id));
+      // Staff notes on their inquiries can contain names or numbers too.
+      await tx.execute(sql`update inquiry_notes set body = '[erased]' where inquiry_id in (select id from inquiries where customer_id = ${id})`);
       await tx.update(schema.sales).set({ customerName: "" }).where(eq(schema.sales.customerId, id));
       await tx.update(schema.followUps).set({ note: "" }).where(eq(schema.followUps.customerId, id));
     });

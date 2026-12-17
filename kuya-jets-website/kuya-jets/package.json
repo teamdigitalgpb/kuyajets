@@ -18,7 +18,8 @@
     "import:ims": "tsx scripts/import-ims.ts",
     "test:unit": "tsx --test tests/unit/*.test.ts",
     "test:e2e": "node tests/e2e/run.mjs",
-    "test:integration": "tsx --import ./tests/integration/register.mjs --test tests/integration/*.test.ts"
+    "test:integration": "tsx --import ./tests/integration/register.mjs --test tests/integration/*.test.ts",
+    "db:remove-sample": "tsx scripts/remove-sample-data.ts"
   },
   "dependencies": {
     "@fontsource/archivo": "^5.3.1",
