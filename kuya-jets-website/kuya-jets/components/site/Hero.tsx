@@ -82,7 +82,7 @@ export function Hero({ store, featured, total }: { store: StoreInfo; featured: P
               {store.services.map((s, i) => (
                 <li
                   key={s}
-                  className="paint flex min-h-14 items-center border-board/20 px-4 font-display text-xl font-extrabold uppercase leading-none tracking-[0.03em] [&:not(:last-child)]:border-b lg:px-6 lg:text-2xl"
+                  className="paint flex min-h-14 items-center border-board/20 min-w-0 px-3 font-display text-lg font-extrabold [overflow-wrap:anywhere] sm:px-4 sm:text-xl uppercase leading-none tracking-[0.03em] [&:not(:last-child)]:border-b lg:px-6 lg:text-2xl"
                   style={d(0.35 + i * 0.07)}
                 >
                   {s}

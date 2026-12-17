@@ -29,7 +29,7 @@ export default async function Settings() {
       <PageTitle title="Settings">
         Signed in as <strong>{me.name}</strong> ({me.email}), {ROLE_LABEL[me.role]}.
       </PageTitle>
-      <div className="grid gap-6">
+      <div className="grid grid-cols-1 gap-6">
         <section id="password" className="scroll-mt-24">
           <Panel title="Change your password">
             {me.mustChangePassword && <div className="mb-4"><Notice tone="warn">You&rsquo;re using a temporary password. Set your own now.</Notice></div>}

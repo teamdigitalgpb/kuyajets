@@ -111,6 +111,22 @@ export async function setProductStatus(_prev: ActionResult, fd: FormData): Promi
   });
 }
 
+/** Puts every draft that has a price on the website at once (e.g. after the spreadsheet import), optionally one category only. */
+export async function publishDrafts(_prev: ActionResult, fd: FormData): Promise<ActionResult> {
+  return run(async () => {
+    const user = await authorize("products.edit");
+    const category = z.coerce.number().int().positive().optional().catch(undefined).parse(fd.get("category") || undefined);
+    const rows = await db
+      .update(P)
+      .set({ status: "active", updatedBy: user.id, updatedAt: new Date() })
+      .where(and(eq(P.status, "draft"), sql`${P.price} > 0`, category ? eq(P.categoryId, category) : undefined))
+      .returning({ id: P.id });
+    await audit({ userId: user.id, action: "product.publish_drafts", entity: "product", summary: `Put ${rows.length} draft product(s) on the website${category ? ` (category #${category})` : ""}` });
+    refresh();
+    return { ok: true, message: rows.length ? `${rows.length} product(s) are now on the website.` : "No priced drafts to publish." };
+  });
+}
+
 /** Permanent delete is only allowed for products with no sales and no stock history beyond the opening count. */
 export async function deleteProduct(_prev: ActionResult, fd: FormData): Promise<ActionResult> {
   const res = await run(async () => {

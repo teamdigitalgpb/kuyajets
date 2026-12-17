@@ -133,7 +133,7 @@
 @utility abtn-primary { @apply abtn border-enamel bg-enamel text-white hover:border-enamel-deep hover:bg-enamel-deep; }
 @utility abtn-ghost { @apply abtn border-ink/25 bg-board text-ink hover:border-ink; }
 @utility abtn-danger { @apply abtn border-signal bg-board text-signal hover:bg-signal hover:text-white; }
-@utility panel { @apply rounded-[4px] border-2 border-ink/15 bg-board; }
+@utility panel { @apply min-w-0 rounded-[4px] border-2 border-ink/15 bg-board; }
 
 .tbl { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
 .tbl th { text-align: left; font-weight: 600; color: var(--color-muted); font-size: 0.8125rem; padding: 0.6rem 0.75rem; border-bottom: 2px solid color-mix(in oklab, var(--color-ink) 20%, transparent); white-space: nowrap; }

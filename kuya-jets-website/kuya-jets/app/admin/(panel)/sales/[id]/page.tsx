@@ -33,7 +33,7 @@ export default async function SalePage({ params, searchParams }: { params: Promi
       </PageTitle>
       {sp.created && <Notice tone="good">Sale saved and stock updated.</Notice>}
       {sale.status === "void" && <Notice tone="bad">Voided {dateTime(sale.voidedAt)}: {sale.voidReason}. Items were returned to stock.</Notice>}
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <Panel title="Items">
           <TableWrap>
             <table className="tbl min-w-[520px]">

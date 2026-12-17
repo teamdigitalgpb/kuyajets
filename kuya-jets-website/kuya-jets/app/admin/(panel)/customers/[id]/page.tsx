@@ -42,7 +42,7 @@ export default async function CustomerPage({ params, searchParams }: { params: P
       </PageTitle>
       {sp.merged && <Notice tone="good">Records merged. All inquiries and sales are now under this customer.</Notice>}
 
-      <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_22rem]">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_22rem]">
         <div className="grid content-start gap-6">
           <Panel title="Inquiry history">
             {inquiries.length ? (

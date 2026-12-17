@@ -46,7 +46,7 @@ export default async function InquiryPage({ params }: { params: Promise<{ id: st
         {i.consentAt && " · customer agreed to the privacy notice"}
       </PageTitle>
 
-      <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_24rem]">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_24rem]">
         <div className="grid content-start gap-6">
           <Panel title="Request">
             <dl className="grid gap-4 sm:grid-cols-2">

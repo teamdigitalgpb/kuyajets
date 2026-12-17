@@ -1,5 +1,6 @@
 import "server-only";
 import { eq } from "drizzle-orm";
+import { connection } from "next/server";
 import { cache } from "react";
 import { db, schema } from "@/db";
 import {
@@ -32,6 +33,9 @@ const DEFAULTS: SettingsMap = {
 
 /** All settings, merged over defaults. Cached for the duration of one request. */
 export const getSettings = cache(async (): Promise<SettingsMap> => {
+  // Settings live in the database, so pages that show them are rendered per request
+  // (always current after an edit, and builds don't need a database).
+  await connection();
   const rows = await db.select().from(schema.settings);
   const out = { ...DEFAULTS } as Record<string, unknown>;
   for (const r of rows) {

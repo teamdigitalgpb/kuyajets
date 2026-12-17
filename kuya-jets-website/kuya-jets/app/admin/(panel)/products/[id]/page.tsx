@@ -78,8 +78,8 @@ export default async function ProductAdminPage({ params, searchParams }: { param
       {sp.created && <Notice tone="good">Product added. You can now upload photos and list the vehicles it fits.</Notice>}
       {p.needsRecount && <Notice tone="warn">This item&rsquo;s stock looked wrong when it was imported. Count the shelf and use <strong>Count</strong> to confirm the real number.</Notice>}
 
-      <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_22rem]">
-        <div className="order-2 grid gap-6 xl:order-1">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_22rem]">
+        <div className="order-2 grid min-w-0 grid-cols-1 gap-6 xl:order-1">
           {canEdit ? (
             <ProductForm
               product={{ ...p, costPrice: seeCost ? p.costPrice : null }}
@@ -111,7 +111,7 @@ export default async function ProductAdminPage({ params, searchParams }: { param
           </Panel>
         </div>
 
-        <aside className="order-1 grid content-start gap-4 xl:order-2">
+        <aside className="order-1 grid min-w-0 grid-cols-1 content-start gap-4 xl:order-2">
           <Panel title="Stock">
             <div className="flex items-end justify-between gap-3">
               <div>

@@ -95,7 +95,7 @@ export function AdminShell({
         )}
 
         {banner}
-        <main id="admin-main" className="mx-auto w-full max-w-[1400px] px-3 py-6 sm:px-6 sm:py-8">{children}</main>
+        <main id="admin-main" className="mx-auto w-full max-w-[1400px] px-4 py-6 sm:px-6 sm:py-8">{children}</main>
       </div>
     </div>
   );
