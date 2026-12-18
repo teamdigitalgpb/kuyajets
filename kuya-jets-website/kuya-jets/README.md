@@ -143,7 +143,7 @@ npm run import:ims -- "/path/to/Kuya Jets IMS 2026.xlsm" --commit --by owner@you
 - **About 349 items have negative stock in the workbook** (more sold than received). They are
   imported with **0** and flagged **Needs recount**: filter Products by *Needs recount*, count the
   shelf, and use **Count** to set the real number.
-- Items with no price are imported as Drafts. By default everything is imported as **Draft**
+- Items with no price (84 today) are always imported as Drafts. Without `--publish` everything is imported as **Draft**
   (hidden from the website) so you can check names and prices first; then use
   *Products → Status: Draft → Publish all priced drafts*. Add `--publish` to import as Active.
 - Cost prices are not imported (the workbook's "COST PRICE" column isn't a cost). Add them per
@@ -158,7 +158,11 @@ npm run import:ims -- "/path/to/Kuya Jets IMS 2026.xlsm" --commit --by owner@you
 2. `npm run admin:create` for the owner.
 3. Sign in and check **Settings → Store information** (phones, hours, address, map pin,
    Facebook/Messenger, email, WhatsApp, registered business name, website address).
-4. Import or add products (above). Add photos for the best sellers first.
+4. Import the products from the **latest** copy of the IMS workbook (the owner approved the import
+   on 18 Dec 2026; keep using the spreadsheet until launch day, then import it so stock is current):
+   `npm run import:ims -- "Kuya Jets IMS 2026.xlsm" --commit --publish --by owner@yourdomain.ph`.
+   Print the recount list (Admin → Inventory → *Needs recount*) and count those shelves first.
+   Tick *Feature on the home page* on a few popular items, and add photos for the best sellers.
 5. Add staff accounts and choose what each person can do.
 6. Set up [backups](#backups) and, if wanted, [email](#email-notifications).
 7. Submit `https://yourdomain/sitemap.xml` in Google Search Console, and add the website link

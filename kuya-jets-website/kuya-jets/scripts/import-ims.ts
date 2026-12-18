@@ -109,7 +109,7 @@ async function main() {
     if (seen.has(sku)) { skipped.push(`row ${r}: item code ${sku} appears twice; kept the first`); continue; }
     if (!name) { skipped.push(`row ${r}: ${sku} has no item name`); continue; }
     seen.add(sku);
-    const category = titleCase(text(row.getCell(2).value)) || "Uncategorized";
+    const category = titleCase(text(row.getCell(2).value)) || "Other Parts";
     const labor = category.toLowerCase() === "labor" || sku.startsWith("LBR");
     const initial = num(row.getCell(6).value) ?? 0;
     const rawStock = Math.round(initial + (ins.get(sku) ?? 0) - (outs.get(sku) ?? 0));

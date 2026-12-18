@@ -43,7 +43,11 @@ export default async function InventoryPage({ searchParams }: { searchParams: SP
         <Stat label="Out of stock" value={num(sum.out)} tone={sum.out ? "bad" : "plain"} href="/admin/inventory?stock=out" />
         <Stat label="Needs recount" value={num(sum.recount)} tone={sum.recount ? "warn" : "plain"} href="/admin/inventory?stock=recount" />
         {seeCost ? (
-          <Stat label="Stock value at cost" value={peso(Math.round(Number(sum.costValue)))} note={`${peso(Math.round(Number(sum.retailValue)))} at selling price${sum.missingCost ? ` · ${sum.missingCost} items have no cost` : ""}`} />
+          Number(sum.costValue) > 0 ? (
+            <Stat label="Stock value at cost" value={peso(Math.round(Number(sum.costValue)))} note={`${peso(Math.round(Number(sum.retailValue)))} at selling price${sum.missingCost ? ` · ${num(sum.missingCost)} items in stock have no cost price` : ""}`} />
+          ) : (
+            <Stat label="Stock value at selling price" value={peso(Math.round(Number(sum.retailValue)))} note="Add cost prices to products to see the value at cost." />
+          )
         ) : (
           <Stat label="Reserved units" value={num(sum.reserved)} href="/admin/inventory?stock=reserved" />
         )}
