@@ -1,0 +1,21 @@
+# dependencies
+/node_modules
+# Next.js
+/.next/
+/out/
+/build
+next-env.d.ts
+*.tsbuildinfo
+# env files (secrets). Commit only .env.example
+.env
+.env.*
+!.env.example
+# local uploads (product photos in development)
+/storage/
+# test output
+/test-results/
+/tests/e2e/screenshots/
+# misc
+.DS_Store
+*.pem
+npm-debug.log*
